@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>單字表範例</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 20px;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.02);
+        }
+        .word-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 1rem;
+        }
+        .word-row:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center mb-4">單字表範例</h1>
+    <div class="card">
+        <div class="card-body p-0" id="wordList">
+            <!-- 單字表由 JavaScript 生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const wordPairs = [
+        {en: "impacted", zh: "受到影響的"},
+        {en: "imagery", zh: "意象 / 圖像"},
+        {en: "devastation", zh: "毀滅 / 破壞"},
+        {en: "responders", zh: "應對人員 / 急救人員"},
+        {en: "destruction", zh: "破壞 / 毀滅"},
+        {en: "megaprojects", zh: "巨型工程"}
+    ];
+
+    const wordListDiv = document.getElementById('wordList');
+
+    wordPairs.forEach(pair => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'word-row';
+
+        const enDiv = document.createElement('div');
+        enDiv.textContent = pair.en;
+        enDiv.style.fontWeight = 'bold';
+
+        const zhDiv = document.createElement('div');
+        zhDiv.textContent = pair.zh;
+
+        rowDiv.appendChild(enDiv);
+        rowDiv.appendChild(zhDiv);
+        wordListDiv.appendChild(rowDiv);
+    });
+</script>
+
+</body>
+</html>
